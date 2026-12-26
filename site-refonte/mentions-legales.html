@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentions légales — Groupe SALAH</title>
+  <meta name="description" content="Mentions légales du site Groupe SALAH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#071120">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="topbar"><div class="container topbar-inner"><div><span class="status-dot"></span>Es-Sénia, ZI N°01 — Oran · <a href="mailto:contact@groupesalah.com" style="color:inherit;text-decoration:none;">contact@groupesalah.com</a></div><div class="social-top">
+        <a class="social-icon" href="https://www.facebook.com/Groupe-SALAH-1927849627494820/?view_public_for=1927849627494820" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06z"/></svg></a>
+        <a class="social-icon" href="https://x.com/salahgroup" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="social-icon" href="https://www.linkedin.com/company-beta/24793937/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12zM5.6 9.75h2.68v8.62H5.6V9.75zM9.96 9.75h2.57v1.18h.04c.36-.68 1.24-1.4 2.55-1.4 2.72 0 3.22 1.8 3.22 4.14v4.7h-2.68v-4.17c0-1-.02-2.28-1.38-2.28-1.39 0-1.6 1.09-1.6 2.21v4.24H9.96V9.75z"/></svg></a>
+      </div>
+      <div class="lang-switch"><button class="lang-btn active" onclick="setLang('fr', this)">FR</button><button class="lang-btn" onclick="setLang('ar', this)">AR</button><button class="lang-btn" onclick="setLang('en', this)">EN</button></div></div></div>
+    <header id="main-header">
+    <div class="container nav-inner">
+      <div class="nav-top">
+        <a href="index.html" class="brand" aria-label="Groupe SALAH - Accueil">
+          <img src="assets/img/logo-gs-80.png" alt="Logo Groupe SALAH" class="brand-logo">
+          <div class="brand-text">
+            <strong>GROUPE SALAH</strong>
+            <span>Industrie · Oran, Algérie</span>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="btn btn-outline hide-mobile" onclick="openCompare()" aria-label="Comparateur">⚖️ <span id="compare-count">0</span></button>
+          <button class="btn btn-outline" onclick="toggleDrawer()">Devis (<span id="quote-count">0</span>)</button>
+          <a href="contact.html" class="btn btn-gold" data-i18n="cta_devis">Demander un devis</a>
+          <button id="install-app-btn" class="btn btn-outline hide-mobile" onclick="installApp()" style="display:none">Installer l'app</button>
+          <button class="menu-toggle" aria-label="Menu">☰</button>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <nav>
+          <ul id="main-nav">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="le-groupe.html" data-i18n="nav_groupe">Le Groupe</a></li>
+          <li class="has-dd">
+            <button class="dd-toggle" type="button" aria-haspopup="true">Filiales <span aria-hidden="true">▾</span></button>
+            <div class="dd-menu">
+              <a href="filiales.html">Vue d'ensemble</a>
+              <div class="dd-sep"></div>
+              <a href="comptoir-des-epices.html">C.D.E. — Comptoir Des Épices</a>
+              <a href="salah-gaz.html">SALAH GAZ</a>
+              <a href="salah-plast.html">SALAH PLAST</a>
+            </div>
+          </li>
+          <li class="has-dd">
+            <button class="dd-toggle" type="button" aria-haspopup="true">Produits <span aria-hidden="true">▾</span></button>
+            <div class="dd-menu">
+              <div class="dd-label">Catalogue</div>
+              <a href="index.html#catalogue">Tous les produits</a>
+              <div class="dd-sep"></div>
+              <div class="dd-label">Par filiale</div>
+              <a href="comptoir-des-epices.html">C.D.E. — Agroalimentaire</a>
+              <a href="salah-gaz.html">SALAH GAZ — CO₂</a>
+              <a href="salah-plast.html">SALAH PLAST — Emballage</a>
+            </div>
+          </li>
+          <li><a href="activite.html">Activité</a></li>
+          <li><a href="carrieres.html" data-i18n="nav_carrieres">Carrières</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Accueil</a> / Mentions légales</div><span class="eyebrow">Informations légales</span><h1>Mentions légales</h1><p>Informations légales et conditions d’utilisation du site Groupe SALAH.</p></div></section>
+  <section>
+    <div class="container" style="max-width:900px;">
+      <div class="spotlight-card reveal" style="margin-bottom:18px;">
+        <h3 style="margin-bottom:10px;">Éditeur du site</h3>
+        <p style="color:var(--slate);"><strong>Groupe SALAH</strong><br>Local N02, ZI N° 01, Section 03, Ilot N° 12, Es-Sénia 31000 Oran, Algérie<br>Email : <a href="mailto:contact@groupesalah.com">contact@groupesalah.com</a><br>Téléphone : <em>[À compléter]</em></p>
+      </div>
+      <div class="spotlight-card reveal" style="margin-bottom:18px;">
+        <h3 style="margin-bottom:10px;">Hébergement</h3>
+        <p style="color:var(--slate);"><em>[À compléter : nom de l’hébergeur, adresse, contact]</em></p>
+      </div>
+      <div class="spotlight-card reveal" style="margin-bottom:18px;">
+        <h3 style="margin-bottom:10px;">Propriété intellectuelle</h3>
+        <p style="color:var(--slate);">L’ensemble des contenus présents sur ce site (textes, images, logos, graphismes, documents) est la propriété du Groupe SALAH ou de ses partenaires. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation préalable est interdite.</p>
+      </div>
+      <div class="spotlight-card reveal" style="margin-bottom:18px;">
+        <h3 style="margin-bottom:10px;">Données personnelles</h3>
+        <p style="color:var(--slate);">Les informations transmises via les formulaires (contact, devis, candidature) sont utilisées uniquement pour traiter votre demande. Vous pouvez demander la rectification ou la suppression de vos données en écrivant à <a href="mailto:contact@groupesalah.com">contact@groupesalah.com</a>.</p>
+      </div>
+      <div class="spotlight-card reveal">
+        <h3 style="margin-bottom:10px;">Certificats & documents qualité</h3>
+        <p style="color:var(--slate);">Les certificats et agréments officiels du Groupe SALAH et de ses filiales peuvent être mis à disposition sur demande ou publiés dans cet espace.</p>
+        <div class="cms-placeholder" style="margin-top:14px;"><strong>Zone certificats :</strong> ajoutez ici vos PDF/images (agréments sanitaires, conformité, certificats qualité, etc.).</div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="container"><div class="footer-bottom"><span>© Groupe SALAH — Oran, Algérie.</span><span><a href="mentions-legales.html" style="color:#cbd5e1;">Mentions légales</a><a href="admin.html" style="color:#94a3b8;text-decoration:none;margin-left:14px;">Admin</a></span></div></div></footer>
+  <div class="overlay drawer-wrap" id="drawer" onclick="if(event.target===this) toggleDrawer()"><div class="drawer"><div><div style="display:flex;justify-content:space-between;align-items:center;"><h3 data-i18n="drawer_title">Ma demande de devis</h3><button class="icon-btn" onclick="toggleDrawer()">✕</button></div><div class="drawer-items" id="drawer-items"></div></div><div><a href="contact.html" class="btn btn-gold" onclick="toggleDrawer()" data-i18n="drawer_cta">Valider ma demande →</a></div></div></div>
+  <div class="overlay modal-wrap" id="modal" onclick="if(event.target===this) closeModal()"><div class="modal-box" id="modal-content"></div></div>
+    <div class="gs-wa" id="gs-wa-root" aria-label="WhatsApp"></div>
+  <div class="floating-hub"><a id="wa-float" class="fab fab-wa" href="#" target="_blank" rel="noopener" style="display:none;">WhatsApp</a><button class="fab" onclick="toggleDrawer()">🧾 Devis (<span id="quote-count-float">0</span>)</button><button class="fab fab-circle" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+  <div id="toast"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

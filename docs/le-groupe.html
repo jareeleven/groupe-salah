@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Groupe — Groupe SALAH</title>
+  <meta name="description" content="Présentation du Groupe SALAH : vision, gouvernance, dirigeants et filiales industrielles basées à Oran.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#071120">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="topbar"><div class="container topbar-inner"><div><span class="status-dot"></span>Es-Sénia, ZI N°01 — Oran · <a href="mailto:contact@groupesalah.com" style="color:inherit;text-decoration:none;">contact@groupesalah.com</a></div><div class="social-top">
+        <a class="social-icon" href="https://www.facebook.com/Groupe-SALAH-1927849627494820/?view_public_for=1927849627494820" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06z"/></svg></a>
+        <a class="social-icon" href="https://x.com/salahgroup" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="social-icon" href="https://www.linkedin.com/company-beta/24793937/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12zM5.6 9.75h2.68v8.62H5.6V9.75zM9.96 9.75h2.57v1.18h.04c.36-.68 1.24-1.4 2.55-1.4 2.72 0 3.22 1.8 3.22 4.14v4.7h-2.68v-4.17c0-1-.02-2.28-1.38-2.28-1.39 0-1.6 1.09-1.6 2.21v4.24H9.96V9.75z"/></svg></a>
+      </div>
+      <div class="lang-switch"><button class="lang-btn active" onclick="setLang('fr', this)">FR</button><button class="lang-btn" onclick="setLang('ar', this)">AR</button><button class="lang-btn" onclick="setLang('en', this)">EN</button></div></div></div>
+    <header id="main-header">
+    <div class="container nav-inner">
+      <div class="nav-top">
+        <a href="index.html" class="brand" aria-label="Groupe SALAH - Accueil">
+          <img src="assets/img/logo-gs-80.png" alt="Logo Groupe SALAH" class="brand-logo">
+          <div class="brand-text">
+            <strong>GROUPE SALAH</strong>
+            <span>Industrie · Oran, Algérie</span>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="btn btn-outline hide-mobile" onclick="openCompare()" aria-label="Comparateur">⚖️ <span id="compare-count">0</span></button>
+          <button class="btn btn-outline" onclick="toggleDrawer()">Devis (<span id="quote-count">0</span>)</button>
+          <a href="contact.html" class="btn btn-gold" data-i18n="cta_devis">Demander un devis</a>
+          <button id="install-app-btn" class="btn btn-outline hide-mobile" onclick="installApp()" style="display:none">Installer l'app</button>
+          <button class="menu-toggle" aria-label="Menu">☰</button>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <nav>
+          <ul id="main-nav">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="le-groupe.html" class="active" data-i18n="nav_groupe">Le Groupe</a></li>
+          <li class="has-dd">
+            <button class="dd-toggle" type="button" aria-haspopup="true">Filiales <span aria-hidden="true">▾</span></button>
+            <div class="dd-menu">
+              <a href="filiales.html">Vue d'ensemble</a>
+              <div class="dd-sep"></div>
+              <a href="comptoir-des-epices.html">C.D.E. — Comptoir Des Épices</a>
+              <a href="salah-gaz.html">SALAH GAZ</a>
+              <a href="salah-plast.html">SALAH PLAST</a>
+            </div>
+          </li>
+          <li class="has-dd">
+            <button class="dd-toggle" type="button" aria-haspopup="true">Produits <span aria-hidden="true">▾</span></button>
+            <div class="dd-menu">
+              <div class="dd-label">Catalogue</div>
+              <a href="index.html#catalogue">Tous les produits</a>
+              <div class="dd-sep"></div>
+              <div class="dd-label">Par filiale</div>
+              <a href="comptoir-des-epices.html">C.D.E. — Agroalimentaire</a>
+              <a href="salah-gaz.html">SALAH GAZ — CO₂</a>
+              <a href="salah-plast.html">SALAH PLAST — Emballage</a>
+            </div>
+          </li>
+          <li><a href="activite.html">Activité</a></li>
+          <li><a href="carrieres.html" data-i18n="nav_carrieres">Carrières</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> / Le Groupe</div>
+      <span class="eyebrow" data-i18n="grp_eyebrow">Présentation</span>
+      <h1 data-i18n="grp_h1">Le Groupe SALAH</h1>
+      <p>Un groupe industriel algérien basé à Oran, actif dans l'agroalimentaire, les gaz industriels et la transformation plastique. Des ambitions internationales, ancrées dans une exigence de qualité.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split-2">
+      <div class="reveal">
+        <span class="section-tag" data-i18n="grp_pdg_tag">Mot du PDG</span>
+        <h2 style="margin-bottom:16px;" data-i18n="grp_vision_h">Vision & engagement</h2>
+        <p style="color:var(--slate);margin-bottom:14px;">Présent dans plusieurs <strong>domaines industriels</strong>, notre groupe de sociétés « <strong>SALAH</strong> » a pour vision de diversifier ses activités.</p>
+        <p style="color:var(--slate);margin-bottom:14px;">Nous sommes spécialisés dans <strong>la fabrication de Gaz industriels</strong>, <strong>la fabrication d’emballages plastiques</strong> destinés aux professionnels et enfin <strong>la production et torréfaction de fruits secs</strong>.</p>
+        <p style="color:var(--slate);margin-bottom:14px;">Nos produits et marques sont leaders sur le marché, nous travaillons sans cesse pour garder notre standing, nous investissons continuellement dans les dernières technologies afin de donner le meilleur produit, et nous continuerons à accroître nos efforts afin de garder la confiance de nos clients qui est la source de notre réussite.</p>
+        <p style="font-weight:700;color:var(--navy);">M. Fouad SALAH<br><span style="font-weight:600;color:var(--slate);">Président Directeur Général</span></p>
+      </div>
+      <div class="reveal" style="transition-delay:.1s;">
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:#eef2f7;aspect-ratio:4/5;">
+          <img src="https://groupesalah.com/wp-content/uploads/2016/09/groupe_salah_presentation.jpg" alt="Présentation du Groupe SALAH" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="section-tag" data-i18n="grp_lead_tag">Nos dirigeants</span><h2 data-i18n="grp_lead_h">Une gouvernance engagée</h2></div>
+        <p>Des équipes dirigeantes proches du terrain industriel et des réalités de nos clients.</p>
+      </div>
+      <div class="grid-3">
+        <article class="image-card reveal">
+          <div class="img-wrap"><img src="https://groupesalah.com/wp-content/uploads/2017/05/groupe_salah_pdg-300x221.jpg" alt="M. Fouad SALAH - Président du Groupe"></div>
+          <div class="body">
+            <h3>Fouad SALAH</h3>
+            <p style="font-weight:600;color:var(--gold);margin-bottom:8px;">Président du Groupe</p>
+            <p>Assure la direction opérationnelle du Groupe et supervise l’établissement des grandes orientations dans sa direction.</p>
+          </div>
+        </article>
+        <article class="image-card reveal" style="transition-delay:.1s;">
+          <div class="img-wrap"><img src="https://groupesalah.com/wp-content/uploads/2016/05/groupe_salah_hicham_berbar-300x221.jpg" alt="M. Hicham BERBAR - Directeur Général"></div>
+          <div class="body">
+            <h3>Hicham BERBAR</h3>
+            <p style="font-weight:600;color:var(--gold);margin-bottom:8px;">Directeur Général</p>
+            <p>Dirige l’unité de production C.D.E ainsi que l’unité de production de gaz industriel SALAH Gaz.</p>
+          </div>
+        </article>
+        <article class="image-card reveal" style="transition-delay:.2s;">
+          <div class="img-wrap"><img src="https://groupesalah.com/wp-content/uploads/2016/05/groupe_salah_boumediene_benaoumeur-300x221.jpg" alt="M. Boumediene BENAOUMEUR - Directeur Général"></div>
+          <div class="body">
+            <h3>Boumediene BENAOUMEUR</h3>
+            <p style="font-weight:600;color:var(--gold);margin-bottom:8px;">Directeur Général</p>
+            <p>Dirige l’unité de transformation plastique SALAH Plast.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="section-tag">Nos filiales</span><h2>3 filiales industrielles</h2></div>
+        <a href="filiales.html" class="btn btn-outline">Voir toutes les filiales →</a>
+      </div>
+      <div class="grid-3">
+        <article class="spotlight-card reveal">
+          <div class="card-top"><span class="card-index">01 / 03</span><span class="card-diag">↗</span></div>
+          <h3>C.D.E</h3><div class="card-sub">Production agroalimentaire</div>
+          <p>Première filiale industrielle du groupe, Comptoir Des Epices (C.D.E) existe depuis plus de 10 ans sur le marché algérien de l’agro-alimentaire.</p>
+          <a href="comptoir-des-epices.html" class="btn btn-outline">En savoir plus →</a>
+        </article>
+        <article class="spotlight-card reveal" style="transition-delay:.1s;">
+          <div class="card-top"><span class="card-index">02 / 03</span><span class="card-diag">↗</span></div>
+          <h3>SALAH GAZ</h3><div class="card-sub">Fabrication de GAZ Industriel</div>
+          <p>Depuis 2010, SALAH Gaz est spécialisée dans la fabrication de gaz industriel, notamment le CO₂ grade alimentaire.</p>
+          <a href="salah-gaz.html" class="btn btn-outline">En savoir plus →</a>
+        </article>
+        <article class="spotlight-card reveal" style="transition-delay:.2s;">
+          <div class="card-top"><span class="card-index">03 / 03</span><span class="card-diag">↗</span></div>
+          <h3>SALAH PLAST</h3><div class="card-sub">Transformation plastique</div>
+          <p>Créée en 2014, SALAH Plast fabrique des emballages plastiques destinés aux professionnels (IML, seaux, pots, jerrycans).</p>
+          <a href="salah-plast.html" class="btn btn-outline">En savoir plus →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="section-tag">En images</span><h2>Le Groupe en action</h2></div></div>
+      <div class="gallery reveal">
+        <div class="g"><img src="https://groupesalah.com/wp-content/uploads/2016/06/groupe_salah_industrie.jpg" alt="Industrie Groupe SALAH" loading="lazy"></div>
+        <div class="g"><img src="https://groupesalah.com/wp-content/uploads/2016/06/groupe_salah_industrie_01.jpg" alt="Site industriel Groupe SALAH" loading="lazy"></div>
+        <div class="g"><img src="https://groupesalah.com/wp-content/uploads/2016/06/groupe_salah_industrie_02.jpg" alt="Production Groupe SALAH" loading="lazy"></div>
+        <div class="g"><img src="https://groupesalah.com/wp-content/uploads/2017/12/groupe_salah_emballage_plastique_evenement_dec_2017_800x420.jpg" alt="Événement Groupe SALAH" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container"><div class="footer-grid"><div><h4>GROUPE SALAH</h4><p data-i18n="foot_about_short">Groupe industriel algérien basé à Oran.</p></div><div><h4 data-i18n="foot_group">Le Groupe</h4><ul><li><a href="le-groupe.html" data-i18n="foot_pres2">Présentation</a></li><li><a href="filiales.html" data-i18n="foot_filiales_link">Filiales</a></li><li><a href="activite.html" data-i18n="foot_news">Actualités</a></li><li><a href="carrieres.html" data-i18n="foot_jobs">Carrières</a></li></ul></div><div><h4 data-i18n="foot_solutions">Solutions</h4><ul><li><a href="comptoir-des-epices.html">C.D.E.</a></li><li><a href="salah-gaz.html">SALAH GAZ</a></li><li><a href="salah-plast.html">SALAH PLAST</a></li></ul></div><div><h4 data-i18n="foot_contact">Contact</h4><ul><li>Es-Sénia, Oran, Algérie</li><li><a href="mailto:contact@groupesalah.com">contact@groupesalah.com</a></li></ul></div></div><div class="footer-bottom"><span>© Groupe SALAH — Oran, Algérie.</span><span><a href="mentions-legales.html" style="color:#94a3b8;text-decoration:none;margin-right:14px;">Mentions légales</a><a href="admin.html" style="color:#94a3b8;text-decoration:none;margin-left:14px;">Admin</a>FR · AR · EN</span></div></div>
+  </footer>
+  <div class="overlay drawer-wrap" id="drawer" onclick="if(event.target===this) toggleDrawer()"><div class="drawer"><div><div style="display:flex;justify-content:space-between;align-items:center;"><h3 data-i18n="drawer_title">Ma demande de devis</h3><button class="icon-btn" onclick="toggleDrawer()">✕</button></div><div class="drawer-items" id="drawer-items"></div></div><div><a href="contact.html" class="btn btn-gold" onclick="toggleDrawer()" data-i18n="drawer_cta">Valider ma demande →</a></div></div></div>
+  <div class="overlay modal-wrap" id="modal" onclick="if(event.target===this) closeModal()"><div class="modal-box" id="modal-content"></div></div>
+    <div class="gs-wa" id="gs-wa-root" aria-label="WhatsApp"></div>
+  <div class="floating-hub">
+    <a id="wa-float" class="fab fab-wa" href="#" target="_blank" rel="noopener" style="display:none;">WhatsApp</a><button class="fab" onclick="toggleDrawer()">🧾 Devis (<span id="quote-count-float">0</span>)</button><button class="fab fab-circle" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+  <div id="toast"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

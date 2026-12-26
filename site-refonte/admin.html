@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administration — Groupe SALAH</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body{background:#f6f8fb}
+    .admin-wrap{width:min(1180px,94%);margin:28px auto 60px}
+    .admin-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(7,17,32,.05);margin:16px 0}
+    .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    label{display:grid;gap:6px;font-weight:700;font-size:.86rem;color:#071120}
+    input,select,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid #dbe3ee;background:#fff;width:100%}
+    table{width:100%;border-collapse:collapse} th,td{padding:10px 8px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:top;font-size:.88rem}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .muted{color:#64748b;font-size:.84rem}
+    .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#f4efe3;color:#7a5a1a;font-size:.75rem;font-weight:700}
+    .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+    h1{font-size:1.8rem;margin:0} h2{font-size:1.1rem;margin:0 0 10px}
+    .danger{background:#fff1f2;border-color:#fecdd3;color:#be123c}
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <div class="top">
+      <div>
+        <span class="pill">Groupe SALAH — Admin local</span>
+        <h1 style="margin-top:10px">Panneau d'administration</h1>
+        <p class="muted">Gestion locale (localStorage) : routage emails, WhatsApp, catégories, produits et médias d'activité. Pour un usage multi-utilisateur en production, connecter un backend/CMS.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline" href="index.html">← Voir le site</a>
+        <button class="btn btn-gold" id="saveAll">Enregistrer</button>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Routage des emails (formulaire / devis)</h2>
+      <p class="muted">Définissez l'adresse qui reçoit chaque type de demande. Le formulaire utilise un routage mailto automatique.</p>
+      <div class="admin-grid">
+        <label>Informations générales<input id="r_general" placeholder="contact@groupesalah.com"></label>
+        <label>Agroalimentaire (C.D.E.)<input id="r_cde" placeholder="cde@groupesalah.com"></label>
+        <label>Gaz Industriel CO₂ (SALAH Gaz)<input id="r_gaz" placeholder="gaz@groupesalah.com"></label>
+        <label>Emballage Plastique & IML (SALAH Plast)<input id="r_plast" placeholder="plast@groupesalah.com"></label>
+        <label>Partenariat / Direction<input id="r_part" placeholder="direction@groupesalah.com"></label>
+        <label>Recrutement / RH<input id="r_rh" placeholder="rh@groupesalah.com"></label>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>WhatsApp (numéros affichés dans l'icône)</h2>
+      <p class="muted">Ajoutez les numéros réels après confirmation du propriétaire. Format recommandé : 213XXXXXXXXX (sans +).</p>
+      <div id="waList" class="admin-grid"></div>
+      <div class="actions"><button class="btn btn-outline" id="addWa">+ Ajouter un numéro</button></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Catégories produits</h2>
+      <p class="muted">Catégories utilisées par les filtres du catalogue.</p>
+      <div id="catList"></div>
+      <div class="actions"><button class="btn btn-outline" id="addCat">+ Ajouter une catégorie</button></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Produits / Solutions</h2>
+      <p class="muted">Ajout, modification ou masquage des produits affichés dans le catalogue.</p>
+      <div class="admin-grid">
+        <label>ID<input id="p_id" placeholder="ex: sg2"></label>
+        <label>Catégorie (id)<input id="p_cat" placeholder="agro / gaz / plast"></label>
+        <label>Pôle<input id="p_pole" placeholder="SALAH GAZ"></label>
+        <label>Référence<input id="p_ref" placeholder="SG-... "></label>
+        <label style="grid-column:1/-1">Nom<input id="p_name" placeholder="Nom du produit"></label>
+        <label style="grid-column:1/-1">Description<textarea id="p_desc" rows="2"></textarea></label>
+        <label style="grid-column:1/-1">Spécifications<textarea id="p_specs" rows="2"></textarea></label>
+        <label style="grid-column:1/-1">Image URL<input id="p_img" placeholder="https://... ou assets/img/..."></label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" id="saveProd">Ajouter / Mettre à jour</button>
+        <button class="btn btn-outline" id="resetProd">Vider</button>
+      </div>
+      <div style="overflow:auto;margin-top:10px">
+        <table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Pôle</th><th>Actions</th></tr></thead><tbody id="prodTable"></tbody></table>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Médias page Activité (photos / vidéos)</h2>
+      <p class="muted">Ajoutez des photos (URL image) ou vidéos (YouTube / MP4). Ils s'affichent sur <code>activite.html</code>.</p>
+      <div class="admin-grid">
+        <label>Titre<input id="m_title" placeholder="Titre"></label>
+        <label>Type<select id="m_type"><option value="image">Photo</option><option value="video">Vidéo</option></select></label>
+        <label style="grid-column:1/-1">URL média<input id="m_url" placeholder="https://...jpg ou https://youtube.com/..."></label>
+        <label style="grid-column:1/-1">Description<textarea id="m_desc" rows="2"></textarea></label>
+      </div>
+      <div class="actions"><button class="btn btn-gold" id="addMedia">Ajouter le média</button></div>
+      <div id="mediaList" style="margin-top:12px"></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Maintenance</h2>
+      <p class="muted">Export/import simple via copier-coller JSON (local).</p>
+      <div class="actions">
+        <button class="btn btn-outline" id="exportBtn">Exporter la config JSON</button>
+        <button class="btn btn-outline danger" id="clearBtn">Réinitialiser les données locales</button>
+      </div>
+      <textarea id="exportBox" rows="8" style="margin-top:12px" placeholder="Le JSON exporté apparaîtra ici..."></textarea>
+    </div>
+  </div>
+
+<script>
+const DEFAULT = {
+  emailRouting: {
+    'Informations générales':'contact@groupesalah.com',
+    'Agroalimentaire (C.D.E.)':'contact@groupesalah.com',
+    'Gaz Industriel CO₂ (SALAH Gaz)':'contact@groupesalah.com',
+    'Emballage Plastique & IML (SALAH Plast)':'contact@groupesalah.com',
+    'Partenariat / Direction':'contact@groupesalah.com',
+    'Recrutement':'contact@groupesalah.com',
+    'default':'contact@groupesalah.com'
+  },
+  whatsappPhones:[{label:'Standard / Accueil',number:'',note:'À confirmer par le propriétaire'},{label:'Commercial / Devis',number:'',note:'À confirmer par le propriétaire'}]
+};
+const $ = (s)=>document.querySelector(s);
+function load(key, fallback){ try{ const v=JSON.parse(localStorage.getItem(key)||'null'); return v ?? fallback; }catch(e){ return fallback; } }
+function save(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+function loadConfig(){ const c = load('gs_config', {}); return { emailRouting: Object.assign({}, DEFAULT.emailRouting, c.emailRouting||{}), whatsappPhones: Array.isArray(c.whatsappPhones)&&c.whatsappPhones.length?c.whatsappPhones:DEFAULT.whatsappPhones }; }
+function saveConfig(cfg){ save('gs_config', cfg); }
+
+function renderRouting(){ const c=loadConfig(); const r=c.emailRouting; $('#r_general').value=r['Informations générales']||''; $('#r_cde').value=r['Agroalimentaire (C.D.E.)']||''; $('#r_gaz').value=r['Gaz Industriel CO₂ (SALAH Gaz)']||''; $('#r_plast').value=r['Emballage Plastique & IML (SALAH Plast)']||''; $('#r_part').value=r['Partenariat / Direction']||''; $('#r_rh').value=r['Recrutement']||''; }
+function collectRouting(){ const c=loadConfig(); c.emailRouting = {
+  'Informations générales':$('#r_general').value.trim()||DEFAULT.emailRouting['Informations générales'],
+  'Agroalimentaire (C.D.E.)':$('#r_cde').value.trim()||DEFAULT.emailRouting['Agroalimentaire (C.D.E.)'],
+  'Gaz Industriel CO₂ (SALAH Gaz)':$('#r_gaz').value.trim()||DEFAULT.emailRouting['Gaz Industriel CO₂ (SALAH Gaz)'],
+  'Emballage Plastique & IML (SALAH Plast)':$('#r_plast').value.trim()||DEFAULT.emailRouting['Emballage Plastique & IML (SALAH Plast)'],
+  'Partenariat / Direction':$('#r_part').value.trim()||DEFAULT.emailRouting['Partenariat / Direction'],
+  'Recrutement':$('#r_rh').value.trim()||DEFAULT.emailRouting['Recrutement'],
+  'default':$('#r_general').value.trim()||DEFAULT.emailRouting.default
+}; saveConfig(c); }
+
+function renderWa(){ const c=loadConfig(); const box=$('#waList'); box.innerHTML=''; c.whatsappPhones.forEach((p,i)=>{
+  const div=document.createElement('div'); div.className='admin-card'; div.style.margin='0'; div.style.padding='14px';
+  div.innerHTML=`<label>Libellé<input data-wa="${i}" data-k="label" value="${(p.label||'').replace(/"/g,'&quot;')}"></label>
+  <label style="margin-top:8px">Numéro (sans +)<input data-wa="${i}" data-k="number" value="${(p.number||'').replace(/"/g,'&quot;')}" placeholder="213..."></label>
+  <label style="margin-top:8px">Note<input data-wa="${i}" data-k="note" value="${(p.note||'').replace(/"/g,'&quot;')}"></label>
+  <div class="actions"><button class="btn btn-outline danger" data-del-wa="${i}">Supprimer</button></div>`;
+  box.appendChild(div);
+});
+  box.querySelectorAll('[data-wa]').forEach(inp=>inp.addEventListener('input',e=>{ const c=loadConfig(); const i=+e.target.dataset.wa; c.whatsappPhones[i][e.target.dataset.k]=e.target.value; saveConfig(c); }));
+  box.querySelectorAll('[data-del-wa]').forEach(btn=>btn.addEventListener('click',e=>{ const c=loadConfig(); c.whatsappPhones.splice(+e.target.dataset.delWa,1); saveConfig(c); renderWa(); }));
+}
+$('#addWa').onclick=()=>{ const c=loadConfig(); c.whatsappPhones.push({label:'Nouveau contact',number:'',note:''}); saveConfig(c); renderWa(); };
+
+// Categories
+function defaultCats(){ return [{id:'all',label:'Tous'},{id:'agro',label:'Agroalimentaire'},{id:'gaz',label:'CO₂ / Gaz'},{id:'plast',label:'Emballage Plastique'}]; }
+function renderCats(){ const cats=load('gs_categories', defaultCats()); const box=$('#catList'); box.innerHTML = `<table><thead><tr><th>ID</th><th>Libellé</th><th></th></tr></thead><tbody>${cats.map((c,i)=>`<tr><td><input data-cat="${i}" data-k="id" value="${c.id}"></td><td><input data-cat="${i}" data-k="label" value="${c.label}"></td><td><button class="btn btn-outline danger" data-del-cat="${i}">Suppr.</button></td></tr>`).join('')}</tbody></table>`;
+  box.querySelectorAll('[data-cat]').forEach(inp=>inp.addEventListener('input',e=>{ const cats=load('gs_categories',defaultCats()); cats[+e.target.dataset.cat][e.target.dataset.k]=e.target.value; save('gs_categories',cats); }));
+  box.querySelectorAll('[data-del-cat]').forEach(btn=>btn.addEventListener('click',()=>{ const cats=load('gs_categories',defaultCats()); cats.splice(+btn.dataset.delCat,1); save('gs_categories',cats); renderCats(); }));
+}
+$('#addCat').onclick=()=>{ const cats=load('gs_categories',defaultCats()); cats.push({id:'new',label:'Nouvelle catégorie'}); save('gs_categories',cats); renderCats(); };
+
+// Products
+function defaultProducts(){ return [
+ {id:'sg1',cat:'gaz',pole:'SALAH GAZ',ref:'SG-CO2',name:'CO₂ Grade Alimentaire (99,9 %)',desc:'Pour boissons gazeuses et stations de dessalement. Combustion au gaz naturel, pureté garantie.',specs:'Pureté 99,9 % · Livraison citernes 25 T & 10 T',img:'https://groupesalah.com/wp-content/uploads/2017/05/groupe_salah_co2_alimentaire_02.jpg'},
+ {id:'sp1',cat:'plast',pole:'SALAH PLAST',ref:'SP-SEAU',name:'Seaux Industriels (Neutres / IML)',desc:'Pour conditionner et transporter produits alimentaires, pharmaceutiques et chimiques.',specs:'Polypropylène · Option IML',img:'https://groupesalah.com/wp-content/uploads/2019/02/07-800x420.jpg'},
+ {id:'sp2',cat:'plast',pole:'SALAH PLAST',ref:'SP-JER',name:'Jerrycans 5 L à 25 L',desc:"Versions simple et empilable pour eau, antigel, savon et produits chimiques.",specs:'5 L à 25 L · Simple ou empilable',img:'https://groupesalah.com/wp-content/uploads/2019/02/06-800x420.jpg'},
+ {id:'sp3',cat:'plast',pole:'SALAH PLAST',ref:'SP-POT',name:'Pots & Barquettes PP',desc:'Formats circulaires ou rectangulaires avec fermetures superflit / superflex.',specs:'PP transparent ou coloré',img:'https://groupesalah.com/wp-content/uploads/2019/02/05-800x420.jpg'},
+ {id:'cde1',cat:'agro',pole:'C.D.E.',ref:'CDE-PC',name:'Pois Chiches Moulus',desc:'Sélectionnés pour leur maturité et leur saveur, mouture de haute qualité.',specs:'Transformation & mouture contrôlée',img:'https://groupesalah.com/wp-content/uploads/2016/09/groupe_salah_production_agroalimentaire_pois_chiche.jpg'},
+ {id:'cde2',cat:'agro',pole:'C.D.E.',ref:'CDE-SNK',name:'Arachides Grillées & Pop-corn Nour',desc:'Arachides torréfiées et pop-corn Nour salé ou caramélisé.',specs:'Torréfaction maîtrisée · Multi-formats',img:'https://groupesalah.com/wp-content/uploads/2016/09/groupe_salah_agroalimentaire_pop_corn-1.jpg'}
+]; }
+function renderProducts(){ const items=load('gs_products', defaultProducts()); const tb=$('#prodTable'); tb.innerHTML=items.map((p,i)=>`<tr><td>${p.id}</td><td>${p.name}</td><td>${p.cat}</td><td>${p.pole||''}</td><td><button class="btn btn-outline" data-edit="${i}">Modifier</button> <button class="btn btn-outline danger" data-del="${i}">Suppr.</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Aucun produit.</td></tr>';
+  tb.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{ const p=load('gs_products',defaultProducts())[+b.dataset.edit]; ['id','cat','pole','ref','name','desc','specs','img'].forEach(k=>$('#p_'+k).value=p[k]||''); window.scrollTo({top:0,behavior:'smooth'}); });
+  tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ const items=load('gs_products',defaultProducts()); items.splice(+b.dataset.del,1); save('gs_products',items); renderProducts(); });
+}
+$('#saveProd').onclick=()=>{ const items=load('gs_products',defaultProducts()); const p={id:$('#p_id').value.trim(),cat:$('#p_cat').value.trim(),pole:$('#p_pole').value.trim(),ref:$('#p_ref').value.trim(),name:$('#p_name').value.trim(),desc:$('#p_desc').value.trim(),specs:$('#p_specs').value.trim(),img:$('#p_img').value.trim()};
+  if(!p.id||!p.name){ alert('ID et nom requis.'); return; }
+  const i=items.findIndex(x=>x.id===p.id); if(i>=0) items[i]=p; else items.push(p); save('gs_products',items); renderProducts(); $('#resetProd').click(); };
+$('#resetProd').onclick=()=>['id','cat','pole','ref','name','desc','specs','img'].forEach(k=>$('#p_'+k).value='');
+
+// Media
+function renderMedia(){ const items=load('gs_activity_media',[]); const box=$('#mediaList'); box.innerHTML = items.length? items.map((m,i)=>`<div class="admin-card" style="padding:14px;margin:10px 0"><strong>${(m.title||'Média').replace(/</g,'&lt;')}</strong> <span class="pill">${m.type||''}</span><div class="muted" style="margin:6px 0;word-break:break-all">${(m.url||'').replace(/</g,'&lt;')}</div><div class="muted">${(m.desc||'').replace(/</g,'&lt;')}</div><div class="actions"><button class="btn btn-outline danger" data-del-media="${i}">Supprimer</button></div></div>`).join('') : '<p class="muted">Aucun média pour le moment.</p>';
+  box.querySelectorAll('[data-del-media]').forEach(b=>b.onclick=()=>{ const items=load('gs_activity_media',[]); items.splice(+b.dataset.delMedia,1); save('gs_activity_media',items); renderMedia(); });
+}
+$('#addMedia').onclick=()=>{ const items=load('gs_activity_media',[]); const m={title:$('#m_title').value.trim(),type:$('#m_type').value,url:$('#m_url').value.trim(),desc:$('#m_desc').value.trim()}; if(!m.url){alert('URL média requise.');return;} items.unshift(m); save('gs_activity_media',items); ['m_title','m_url','m_desc'].forEach(id=>$('#'+id).value=''); renderMedia(); };
+
+$('#saveAll').onclick=()=>{ collectRouting(); alert('Configuration enregistrée. Rechargez le site pour voir les changements.'); };
+$('#exportBtn').onclick=()=>{ const data={config:loadConfig(),categories:load('gs_categories',defaultCats()),products:load('gs_products',defaultProducts()),activity_media:load('gs_activity_media',[])}; $('#exportBox').value=JSON.stringify(data,null,2); $('#exportBox').focus(); $('#exportBox').select(); };
+$('#clearBtn').onclick=()=>{ if(confirm('Réinitialiser toutes les données locales Groupe SALAH ?')){ ['gs_config','gs_categories','gs_products','gs_activity_media','gs_quote'].forEach(k=>localStorage.removeItem(k)); location.reload(); } };
+
+renderRouting(); renderWa(); renderCats(); renderProducts(); renderMedia();
+</script>
+</body>
+</html>
